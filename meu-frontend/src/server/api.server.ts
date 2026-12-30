@@ -2,7 +2,7 @@
 import axios, { AxiosError } from 'axios'
 
 export const api = axios.create({
-  baseURL: process.env.API_URL ?? 'http://localhost:5000',
+  baseURL: process.env.API_URL ?? 'https://minha-vaga-nu.vercel.app',
   // Há erros em que o backend não responde; sem timeout o pedido ficaria pendurado.
   timeout: 10_000,
 })
