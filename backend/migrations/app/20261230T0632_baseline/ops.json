@@ -1,0 +1,757 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.contactos",
+    "label": "Create table \"contactos\"",
+    "summary": "Creates table \"contactos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "contactos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"contactos\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contactos\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"contactos\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"contactos\"",
+        "sql": "CREATE TABLE \"public\".\"contactos\" (\n  \"empresaId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"telefone\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"contactos\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"contactos\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"contactos\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.empresas",
+    "label": "Create table \"empresas\"",
+    "summary": "Creates table \"empresas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "empresas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"empresas\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"empresas\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"empresas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"empresas\"",
+        "sql": "CREATE TABLE \"public\".\"empresas\" (\n  \"descricao\" text NOT NULL,\n  \"email\" text,\n  \"id\" SERIAL NOT NULL,\n  \"localidade\" text NOT NULL,\n  \"nome\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"empresas\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"empresas\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"empresas\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.mensagens",
+    "label": "Create table \"mensagens\"",
+    "summary": "Creates table \"mensagens\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "mensagens"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"mensagens\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"mensagens\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"mensagens\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"mensagens\"",
+        "sql": "CREATE TABLE \"public\".\"mensagens\" (\n  \"assunto\" text NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"mensagem\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"mensagens\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"mensagens\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"mensagens\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.requisitos",
+    "label": "Create table \"requisitos\"",
+    "summary": "Creates table \"requisitos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "requisitos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"requisitos\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"requisitos\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"requisitos\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"requisitos\"",
+        "sql": "CREATE TABLE \"public\".\"requisitos\" (\n  \"id\" SERIAL NOT NULL,\n  \"requisito\" text NOT NULL,\n  \"vagaId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"requisitos\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"requisitos\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"requisitos\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.usuarios",
+    "label": "Create table \"usuarios\"",
+    "summary": "Creates table \"usuarios\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "usuarios"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"usuarios\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"usuarios\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"usuarios\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"usuarios\"",
+        "sql": "CREATE TABLE \"public\".\"usuarios\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"nome\" text NOT NULL,\n  \"role\" text NOT NULL,\n  \"senha\" text NOT NULL,\n  \"token\" text,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"usuarios_role_check_cd0f9874\" CHECK (\"role\" IN ('ADMIN', 'MANAGER'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"usuarios\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"usuarios\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"usuarios\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.vagas",
+    "label": "Create table \"vagas\"",
+    "summary": "Creates table \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"vagas\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"vagas\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"vagas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"vagas\"",
+        "sql": "CREATE TABLE \"public\".\"vagas\" (\n  \"descricao\" text NOT NULL,\n  \"empresaId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"prompt\" text,\n  \"status\" text DEFAULT 'DISPONIVEL' NOT NULL,\n  \"titulo\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"vagas_status_check_81b94c60\" CHECK (\"status\" IN ('DISPONIVEL', 'PREENCHIDA'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"vagas\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"vagas\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"vagas\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.contactos.contactos_telefone_key",
+    "label": "Add unique constraint on \"contactos\" (telefone)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "contactos_telefone_key",
+        "table": "contactos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"contactos_telefone_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "contactos_telefone_key",
+          "public",
+          "\"public\".\"contactos\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"contactos_telefone_key\" on \"contactos\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"contactos_telefone_key\"",
+        "sql": "ALTER TABLE \"public\".\"contactos\" ADD CONSTRAINT \"contactos_telefone_key\" UNIQUE (\"telefone\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"contactos_telefone_key\" exists on (telefone)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "contactos_telefone_key",
+          "public",
+          "\"public\".\"contactos\"",
+          "u",
+          "[\"telefone\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.empresas.empresas_nome_key",
+    "label": "Add unique constraint on \"empresas\" (nome)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "empresas_nome_key",
+        "table": "empresas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"empresas_nome_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "empresas_nome_key",
+          "public",
+          "\"public\".\"empresas\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"empresas_nome_key\" on \"empresas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"empresas_nome_key\"",
+        "sql": "ALTER TABLE \"public\".\"empresas\" ADD CONSTRAINT \"empresas_nome_key\" UNIQUE (\"nome\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"empresas_nome_key\" exists on (nome)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "empresas_nome_key",
+          "public",
+          "\"public\".\"empresas\"",
+          "u",
+          "[\"nome\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.usuarios.usuarios_email_key",
+    "label": "Add unique constraint on \"usuarios\" (email)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "usuarios_email_key",
+        "table": "usuarios"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"usuarios_email_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "usuarios_email_key",
+          "public",
+          "\"public\".\"usuarios\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"usuarios_email_key\" on \"usuarios\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"usuarios_email_key\"",
+        "sql": "ALTER TABLE \"public\".\"usuarios\" ADD CONSTRAINT \"usuarios_email_key\" UNIQUE (\"email\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"usuarios_email_key\" exists on (email)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "usuarios_email_key",
+          "public",
+          "\"public\".\"usuarios\"",
+          "u",
+          "[\"email\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.contactos.contactos_empresaId_idx_2ace4994",
+    "label": "Create index \"contactos_empresaId_idx_2ace4994\" on \"contactos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "contactos_empresaId_idx_2ace4994",
+        "table": "contactos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"contactos_empresaId_idx_2ace4994\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contactos_empresaId_idx_2ace4994\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"contactos_empresaId_idx_2ace4994\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"contactos_empresaId_idx_2ace4994\"",
+        "sql": "CREATE INDEX \"contactos_empresaId_idx_2ace4994\" ON \"public\".\"contactos\" (\"empresaId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"contactos_empresaId_idx_2ace4994\" exists on \"contactos\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"contactos_empresaId_idx_2ace4994\"",
+          "i",
+          "I",
+          "\"public\".\"contactos\"",
+          "btree",
+          "[\"empresaId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.requisitos.requisitos_vagaId_idx_ec197b4f",
+    "label": "Create index \"requisitos_vagaId_idx_ec197b4f\" on \"requisitos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "requisitos_vagaId_idx_ec197b4f",
+        "table": "requisitos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"requisitos_vagaId_idx_ec197b4f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"requisitos_vagaId_idx_ec197b4f\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"requisitos_vagaId_idx_ec197b4f\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"requisitos_vagaId_idx_ec197b4f\"",
+        "sql": "CREATE INDEX \"requisitos_vagaId_idx_ec197b4f\" ON \"public\".\"requisitos\" (\"vagaId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"requisitos_vagaId_idx_ec197b4f\" exists on \"requisitos\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"requisitos_vagaId_idx_ec197b4f\"",
+          "i",
+          "I",
+          "\"public\".\"requisitos\"",
+          "btree",
+          "[\"vagaId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.vagas.vagas_empresaId_idx_2ace4994",
+    "label": "Create index \"vagas_empresaId_idx_2ace4994\" on \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "vagas_empresaId_idx_2ace4994",
+        "table": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"vagas_empresaId_idx_2ace4994\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"vagas_empresaId_idx_2ace4994\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"vagas_empresaId_idx_2ace4994\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"vagas_empresaId_idx_2ace4994\"",
+        "sql": "CREATE INDEX \"vagas_empresaId_idx_2ace4994\" ON \"public\".\"vagas\" (\"empresaId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"vagas_empresaId_idx_2ace4994\" exists on \"vagas\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"vagas_empresaId_idx_2ace4994\"",
+          "i",
+          "I",
+          "\"public\".\"vagas\"",
+          "btree",
+          "[\"empresaId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.contactos.contactos_empresaId_fkey",
+    "label": "Add foreign key \"contactos_empresaId_fkey\" on \"contactos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "contactos_empresaId_fkey",
+        "table": "contactos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"contactos_empresaId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "contactos_empresaId_fkey",
+          "public",
+          "\"public\".\"contactos\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"contactos_empresaId_fkey\" on \"contactos\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"contactos_empresaId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"contactos\"\nADD CONSTRAINT \"contactos_empresaId_fkey\"\nFOREIGN KEY (\"empresaId\")\nREFERENCES \"public\".\"empresas\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"contactos_empresaId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "contactos_empresaId_fkey",
+          "public",
+          "\"public\".\"contactos\"",
+          "f",
+          "[\"empresaId\"]",
+          "\"public\".\"empresas\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.requisitos.requisitos_vagaId_fkey",
+    "label": "Add foreign key \"requisitos_vagaId_fkey\" on \"requisitos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "requisitos_vagaId_fkey",
+        "table": "requisitos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"requisitos_vagaId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "requisitos_vagaId_fkey",
+          "public",
+          "\"public\".\"requisitos\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"requisitos_vagaId_fkey\" on \"requisitos\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"requisitos_vagaId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"requisitos\"\nADD CONSTRAINT \"requisitos_vagaId_fkey\"\nFOREIGN KEY (\"vagaId\")\nREFERENCES \"public\".\"vagas\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"requisitos_vagaId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "requisitos_vagaId_fkey",
+          "public",
+          "\"public\".\"requisitos\"",
+          "f",
+          "[\"vagaId\"]",
+          "\"public\".\"vagas\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.vagas.vagas_empresaId_fkey",
+    "label": "Add foreign key \"vagas_empresaId_fkey\" on \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "vagas_empresaId_fkey",
+        "table": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"vagas_empresaId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "vagas_empresaId_fkey",
+          "public",
+          "\"public\".\"vagas\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"vagas_empresaId_fkey\" on \"vagas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"vagas_empresaId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"vagas\"\nADD CONSTRAINT \"vagas_empresaId_fkey\"\nFOREIGN KEY (\"empresaId\")\nREFERENCES \"public\".\"empresas\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"vagas_empresaId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "vagas_empresaId_fkey",
+          "public",
+          "\"public\".\"vagas\"",
+          "f",
+          "[\"empresaId\"]",
+          "\"public\".\"empresas\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]

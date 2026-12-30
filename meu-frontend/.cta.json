@@ -1,0 +1,25 @@
+{
+  "bundler": "vite",
+  "projectName": "meu-frontend",
+  "mode": "file-router",
+  "typescript": true,
+  "packageManager": "bun",
+  "includeExamples": false,
+  "tailwind": true,
+  "projectPreset": "default",
+  "routerOnly": false,
+  "addOnOptions": {},
+  "git": false,
+  "install": true,
+  "intent": true,
+  "version": 1,
+  "framework": "react",
+  "chosenAddOns": [
+    "form",
+    "shadcn",
+    "table",
+    "tanstack-query",
+    "ai",
+    "store"
+  ]
+}

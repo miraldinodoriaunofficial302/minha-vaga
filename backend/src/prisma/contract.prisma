@@ -1,0 +1,101 @@
+// use prisma-8
+enum Roles {
+  ADMIN
+  MANAGER
+}
+
+model User {
+  id        Int                @id @default(autoincrement())
+  nome      String
+  email     String             @unique
+  senha     String
+  role      Roles
+
+  token     Text?
+
+  createdAt temporal.CreatedAt @default(now())
+
+  @@map("usuarios")
+}
+
+model Message {
+  id       Int    @id @default(autoincrement())
+  email    String
+  assunto  String
+  mensagem Text
+
+  @@map("mensagens")
+}
+
+model Empresa {
+  id         Int        @id @default(autoincrement())
+  nome       String     @unique
+  localidade String
+  descricao  Text
+  email      String?
+
+  /// Só empresas verificadas aparecem na área pública.
+  verificada Boolean @default(false)
+
+  vagas      Vaga[]
+  contactos  Contacto[]
+
+  @@map("empresas")
+}
+
+model Requisito {
+  id        Int    @id @default(autoincrement())
+  requisito String
+
+  vagaId    Int
+  vaga      Vaga   @relation(fields: [vagaId], references: [id], onDelete: Cascade)
+
+  @@map("requisitos")
+}
+
+model Contacto {
+  id        Int     @id @default(autoincrement())
+  telefone  Int     @unique
+
+  empresaId Int
+  empresa   Empresa @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  /// Quando preenchido, o contacto vale só para esta vaga; vazio significa contacto geral da empresa.
+  vagaId    Int?
+  vaga      Vaga?   @relation(fields: [vagaId], references: [id], onDelete: Cascade)
+
+  /// Só contactos verificados são mostrados aos candidatos.
+  verificado Boolean @default(false)
+
+  @@map("contactos")
+}
+
+enum StatusVaga {
+  DISPONIVEL
+  PREENCHIDA
+}
+
+model Vaga {
+  id         Int         @id @default(autoincrement())
+  titulo     String
+  empresaId  Int
+  descricao  Text
+  prompt     Text?
+
+  responsabilidades      Text?
+  informacoesAdicionais  Text?
+  categoria              String?
+  tipo                   String?
+
+  dataPublicacao DateTime   @default(now())
+  dataValidade   DateTime?
+  confirmadaEm   DateTime?
+
+  empresa    Empresa     @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  requisitos Requisito[]
+  contactos  Contacto[]
+
+  status     StatusVaga  @default(DISPONIVEL)
+
+  @@map("vagas")
+}

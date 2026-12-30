@@ -1,0 +1,12 @@
+# Nunca enviar segredos nem ferramentas locais.
+.env
+.env.*
+production
+node_modules
+db-tools.mjs
+*.txt
+.agents
+.claude
+.cursor
+.devin
+.vscode

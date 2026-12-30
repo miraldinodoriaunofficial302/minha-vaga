@@ -1,0 +1,744 @@
+[
+  {
+    "id": "column.public.contactos.vagaId",
+    "label": "Add column \"vagaId\" to \"contactos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "vagaId",
+        "table": "contactos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"vagaId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "contactos",
+          "vagaId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"vagaId\" on \"contactos\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"vagaId\"",
+        "sql": "ALTER TABLE \"public\".\"contactos\" ADD COLUMN \"vagaId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"vagaId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "contactos",
+          "vagaId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"vagaId\" on \"contactos\""
+        }
+      },
+      {
+        "description": "verify column \"vagaId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "contactos",
+          "vagaId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.contactos.verificado",
+    "label": "Add column \"verificado\" to \"contactos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "verificado",
+        "table": "contactos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"verificado\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "contactos",
+          "verificado"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"verificado\" on \"contactos\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"verificado\"",
+        "sql": "ALTER TABLE \"public\".\"contactos\" ADD COLUMN \"verificado\" bool DEFAULT false NOT NULL"
+      },
+      {
+        "description": "Atualizar dados existentes",
+        "sql": "UPDATE \"public\".\"contactos\" SET \"verificado\" = true"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"verificado\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "contactos",
+          "verificado"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"verificado\" on \"contactos\""
+        }
+      },
+      {
+        "description": "verify column \"verificado\" has type \"boolean\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "contactos",
+          "verificado",
+          "boolean"
+        ]
+      },
+      {
+        "description": "verify column \"verificado\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "contactos",
+          "verificado",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.empresas.verificada",
+    "label": "Add column \"verificada\" to \"empresas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "verificada",
+        "table": "empresas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"verificada\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "empresas",
+          "verificada"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"verificada\" on \"empresas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"verificada\"",
+        "sql": "ALTER TABLE \"public\".\"empresas\" ADD COLUMN \"verificada\" bool DEFAULT false NOT NULL"
+      },
+      {
+        "description": "Atualizar dados existentes",
+        "sql": "UPDATE \"public\".\"empresas\" SET \"verificada\" = true"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"verificada\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "empresas",
+          "verificada"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"verificada\" on \"empresas\""
+        }
+      },
+      {
+        "description": "verify column \"verificada\" has type \"boolean\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "empresas",
+          "verificada",
+          "boolean"
+        ]
+      },
+      {
+        "description": "verify column \"verificada\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "empresas",
+          "verificada",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.vagas.categoria",
+    "label": "Add column \"categoria\" to \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "categoria",
+        "table": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"categoria\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "categoria"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"categoria\" on \"vagas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"categoria\"",
+        "sql": "ALTER TABLE \"public\".\"vagas\" ADD COLUMN \"categoria\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"categoria\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "categoria"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"categoria\" on \"vagas\""
+        }
+      },
+      {
+        "description": "verify column \"categoria\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "categoria",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.vagas.confirmadaEm",
+    "label": "Add column \"confirmadaEm\" to \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "confirmadaEm",
+        "table": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"confirmadaEm\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "confirmadaEm"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"confirmadaEm\" on \"vagas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"confirmadaEm\"",
+        "sql": "ALTER TABLE \"public\".\"vagas\" ADD COLUMN \"confirmadaEm\" timestamptz(3)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"confirmadaEm\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "confirmadaEm"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"confirmadaEm\" on \"vagas\""
+        }
+      },
+      {
+        "description": "verify column \"confirmadaEm\" has type \"timestamp(3) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "confirmadaEm",
+          "timestamp(3) with time zone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.vagas.dataPublicacao",
+    "label": "Add column \"dataPublicacao\" to \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "dataPublicacao",
+        "table": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"dataPublicacao\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "dataPublicacao"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"dataPublicacao\" on \"vagas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"dataPublicacao\"",
+        "sql": "ALTER TABLE \"public\".\"vagas\" ADD COLUMN \"dataPublicacao\" timestamptz(3) DEFAULT (now()) NOT NULL"
+      },
+      {
+        "description": "Atualizar dados existentes",
+        "sql": "UPDATE \"public\".\"vagas\" SET \"prompt\" = replace(\"prompt\", 'Find My Job', 'Minha Vaga') WHERE \"prompt\" LIKE '%Find My Job%'"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"dataPublicacao\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "dataPublicacao"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"dataPublicacao\" on \"vagas\""
+        }
+      },
+      {
+        "description": "verify column \"dataPublicacao\" has type \"timestamp(3) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "dataPublicacao",
+          "timestamp(3) with time zone"
+        ]
+      },
+      {
+        "description": "verify column \"dataPublicacao\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "dataPublicacao",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.vagas.dataValidade",
+    "label": "Add column \"dataValidade\" to \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "dataValidade",
+        "table": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"dataValidade\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "dataValidade"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"dataValidade\" on \"vagas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"dataValidade\"",
+        "sql": "ALTER TABLE \"public\".\"vagas\" ADD COLUMN \"dataValidade\" timestamptz(3)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"dataValidade\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "dataValidade"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"dataValidade\" on \"vagas\""
+        }
+      },
+      {
+        "description": "verify column \"dataValidade\" has type \"timestamp(3) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "dataValidade",
+          "timestamp(3) with time zone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.vagas.informacoesAdicionais",
+    "label": "Add column \"informacoesAdicionais\" to \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "informacoesAdicionais",
+        "table": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"informacoesAdicionais\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "informacoesAdicionais"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"informacoesAdicionais\" on \"vagas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"informacoesAdicionais\"",
+        "sql": "ALTER TABLE \"public\".\"vagas\" ADD COLUMN \"informacoesAdicionais\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"informacoesAdicionais\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "informacoesAdicionais"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"informacoesAdicionais\" on \"vagas\""
+        }
+      },
+      {
+        "description": "verify column \"informacoesAdicionais\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "informacoesAdicionais",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.vagas.responsabilidades",
+    "label": "Add column \"responsabilidades\" to \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "responsabilidades",
+        "table": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"responsabilidades\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "responsabilidades"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"responsabilidades\" on \"vagas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"responsabilidades\"",
+        "sql": "ALTER TABLE \"public\".\"vagas\" ADD COLUMN \"responsabilidades\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"responsabilidades\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "responsabilidades"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"responsabilidades\" on \"vagas\""
+        }
+      },
+      {
+        "description": "verify column \"responsabilidades\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "responsabilidades",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.vagas.tipo",
+    "label": "Add column \"tipo\" to \"vagas\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "tipo",
+        "table": "vagas"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"tipo\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "tipo"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"tipo\" on \"vagas\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"tipo\"",
+        "sql": "ALTER TABLE \"public\".\"vagas\" ADD COLUMN \"tipo\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"tipo\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "tipo"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"tipo\" on \"vagas\""
+        }
+      },
+      {
+        "description": "verify column \"tipo\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "vagas",
+          "tipo",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.contactos.contactos_vagaId_idx_ec197b4f",
+    "label": "Create index \"contactos_vagaId_idx_ec197b4f\" on \"contactos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "contactos_vagaId_idx_ec197b4f",
+        "table": "contactos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"contactos_vagaId_idx_ec197b4f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contactos_vagaId_idx_ec197b4f\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"contactos_vagaId_idx_ec197b4f\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"contactos_vagaId_idx_ec197b4f\"",
+        "sql": "CREATE INDEX \"contactos_vagaId_idx_ec197b4f\" ON \"public\".\"contactos\" (\"vagaId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"contactos_vagaId_idx_ec197b4f\" exists on \"contactos\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"contactos_vagaId_idx_ec197b4f\"",
+          "i",
+          "I",
+          "\"public\".\"contactos\"",
+          "btree",
+          "[\"vagaId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.contactos.contactos_vagaId_fkey",
+    "label": "Add foreign key \"contactos_vagaId_fkey\" on \"contactos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "contactos_vagaId_fkey",
+        "table": "contactos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"contactos_vagaId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "contactos_vagaId_fkey",
+          "public",
+          "\"public\".\"contactos\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"contactos_vagaId_fkey\" on \"contactos\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"contactos_vagaId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"contactos\"\nADD CONSTRAINT \"contactos_vagaId_fkey\"\nFOREIGN KEY (\"vagaId\")\nREFERENCES \"public\".\"vagas\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"contactos_vagaId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "contactos_vagaId_fkey",
+          "public",
+          "\"public\".\"contactos\"",
+          "f",
+          "[\"vagaId\"]",
+          "\"public\".\"vagas\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]
