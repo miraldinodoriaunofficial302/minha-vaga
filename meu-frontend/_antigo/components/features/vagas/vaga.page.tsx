@@ -8,7 +8,7 @@ import { Input } from "#/components/ui/input.tsx";
 import VagaFilter from "./vaga.form";
 
 async function getVagas() {
-    return await axios.get("http://localhost:5000/vagas")
+    return await axios.get("https://minha-vaga-backend.vercel.appvagas")
 }
 
 function useGetVagas() {

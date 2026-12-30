@@ -17,7 +17,7 @@ function useGetVagas() {
         queryKey: ["vagas"],
         queryFn: async () => {
             const response = await axios.get<{ data: Vaga[] }>(
-                "http://localhost:5000/vagas"
+                "https://minha-vaga-backend.vercel.appvagas"
             );
 
             return response.data.data;

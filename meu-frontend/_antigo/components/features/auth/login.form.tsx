@@ -24,7 +24,7 @@ type Login = {
 }
 
 async function login(data: Login) {
-    return await axios.post("http://localhost:5000/auth", data)
+    return await axios.post("https://minha-vaga-backend.vercel.appauth", data)
 }
 
 function useLogin() {

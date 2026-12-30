@@ -18,7 +18,7 @@ app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 
 // Em produção a API pode ser servida com o prefixo /api (ex.: https://.../api/vagas).
-// Localmente as rotas continuam na raiz (http://localhost:5000/vagas).
+// Localmente as rotas continuam na raiz (https://minha-vaga-backend.vercel.appvagas).
 app.use((req: Request, _res: Response, next: NextFunction) => {
   const url = req.url;
   if (url === "/api") req.url = "/";

@@ -12,7 +12,7 @@ function RouteComponent() {
   const [vaga, setVaga] = useState<Vaga | null>(null);
 
   const getVaga = async () => {
-    const response = await axios.get(`http://localhost:5000/vagas/${vagaId}`);
+    const response = await axios.get(`https://minha-vaga-backend.vercel.appvagas/${vagaId}`);
     setVaga(response.data.data);
   }
 
